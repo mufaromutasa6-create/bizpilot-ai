@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizPilot AI</title>
+<style>
+:root {
+  --bg:#080f20; --panel:#111c32; --blue:#3987ff;
+  --text:#f4f7ff; --muted:#9aa9c2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #24314a}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--blue)}
+.tag{color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:auto;padding:35px 6%}
+h1{font-size:32px;margin-bottom:8px}
+p{color:var(--muted);line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;margin-top:28px}
+.card{background:var(--panel);padding:22px;border:1px solid #263550;
+border-radius:15px}
+.card h3{margin-top:5px}
+.card p{font-size:14px}
+button{background:var(--blue);color:white;border:0;border-radius:9px;
+padding:12px 17px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;
+background:#0a1428;border:1px solid #34435e;border-radius:8px;
+color:white;font:inherit}
+textarea{min-height:100px}
+.panel{background:var(--panel);padding:22px;border-radius:15px;
+margin-top:22px;border:1px solid #263550}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav button{background:#1a2944}
+nav button.active{background:var(--blue)}
+.section{display:none}
+.section.active{display:block}
+.output{white-space:pre-wrap;background:#0a1428;padding:15px;
+border-radius:8px;color:#dce8ff;min-height:50px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BizPilot<span> AI</span></div>
+  <div class="tag">YOUR BUSINESS. SMARTER.</div>
+</header>
+
+<main>
+  <h1>Your business, under control.</h1>
+  <p>Your AI-powered business workspace. Plan, create and manage
+  your business from one place.</p>
+
+  <nav>
+    <button class="active" onclick="showSection('home',this)">Dashboard</button>
+    <button onclick="showSection('marketing',this)">Marketing</button>
+    <button onclick="showSection('invoice',this)">Invoices</button>
+    <button onclick="showSection('assistant',this)">AI Assistant</button>
+  </nav>
+
+  <section id="home" class="section active">
+    <div class="cards">
+      <div class="card"><h3>🤖 AI Assistant</h3>
+        <p>Get help planning and growing your business.</p>
+        <button onclick="showSection('assistant')">Open assistant</button>
+      </div>
+      <div class="card"><h3>📣 Marketing Studio</h3>
+        <p>Create ideas and promotional content.</p>
+        <button onclick="showSection('marketing')">Create content</button>
+      </div>
+      <div class="card"><h3>🧾 Invoice Maker</h3>
+        <p>Prepare a simple business invoice.</p>
+        <button onclick="showSection('invoice')">Make invoice</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Welcome to BizPilot AI</h2>
+      <p>This is your business command centre. Choose a tool above
+      to get started.</p>
+    </div>
+  </section>
+
+  <section id="marketing" class="section">
+    <div class="panel">
+      <h2>Marketing Content Studio</h2>
+      <p>Enter your business details to create a sample promotion.</p>
+      <label>Business name</label>
+      <input id="business" placeholder="e.g. Mufaro's Clothing">
+      <label>What are you promoting?</label>
+      <textarea id="product" placeholder="Describe your product or service"></textarea>
+      <button onclick="makeMarketing()">Create sample promotion</button>
+      <h3>Your draft</h3>
+      <div class="output" id="marketingOutput">Your draft will appear here.</div>
+    </div>
+  </section>
+
+  <section id="invoice" class="section">
+    <div class="panel">
+      <h2>Invoice Maker</h2>
+      <label>Business name</label>
+      <input id="seller" placeholder="Your business name">
+      <label>Customer name</label>
+      <input id="customer" placeholder="Customer name">
+      <label>Item or service</label>
+      <input id="item" placeholder="Description">
+      <label>Amount</label>
+      <input id="amount" type="number" min="0" placeholder="0.00">
+      <button onclick="makeInvoice()">Create invoice</button>
+      <h3>Invoice preview</h3>
+      <div class="output" id="invoiceOutput">Your invoice will appear here.</div>
+    </div>
+  </section>
+
+  <section id="assistant" class="section">
+    <div class="panel">
+      <h2>AI Business Assistant</h2>
+      <p>This is a preview. The real AI connection will be added
+      in a later step.</p>
+      <textarea id="question" placeholder="Ask a business question..."></textarea>
+      <button onclick="demoAssistant()">Submit question</button>
+      <div class="output" id="assistantOutput">Your response will appear here.</div>
+    </div>
+  </section>
+</main>
+
+<footer>BizPilot AI · Your business. Smarter. Faster. Easier.</footer>
+
+<script>
+function showSection(id,button){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else document.querySelectorAll('nav button').forEach(b=>{
+    if(b.textContent.toLowerCase().includes(id)) b.classList.add('active');
+  });
+}
+function makeMarketing(){
+  const name=document.getElementById('business').value.trim();
+  const product=document.getElementById('product').value.trim();
+  if(!name||!product){alert('Please enter your business name and promotion.');return;}
+  document.getElementById('marketingOutput').textContent=
+    `✨ Discover ${product} at ${name}!\n\nQuality, value and service you can count on.\nGet in touch with ${name} today to find out more!\n\n#SmallBusiness #ShopLocal`;
+}
+function makeInvoice(){
+  const seller=document.getElementById('seller').value.trim();
+  const customer=document.getElementById('customer').value.trim();
+  const item=document.getElementById('item').value.trim();
+  const amount=Number(document.getElementById('amount').value);
+  if(!seller||!customer||!item||!amount||amount<0){
+    alert('Please complete all invoice fields.');return;
+  }
+  document.getElementById('invoiceOutput').textContent=
+    `INVOICE\nFrom: ${seller}\nTo: ${customer}\n\nDescription: ${item}\nTotal: ${amount.toFixed(2)}\n\nThank you for your business!`;
+}
+function demoAssistant(){
+  const q=document.getElementById('question').value.trim();
+  if(!q){alert('Please enter a question.');return;}
+  document.getElementById('assistantOutput').textContent=
+    'This is a preview of BizPilot AI. The live AI assistant is not connected yet. In the next development step, we will connect it securely to an AI model.';
+}
+</script>
+</body>
+</html>
